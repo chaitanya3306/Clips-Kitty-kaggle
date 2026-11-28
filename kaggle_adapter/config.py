@@ -381,9 +381,13 @@ def _apply_env_vars(config: Dict[str, Any], env: KaggleEnvironment) -> None:
                 provider = "openrouter"
             try:
                 from llm.providers import keys
+                print(f"  [DEBUG] Saving {provider} key to {data_dir}/credentials/")
                 keys.save_key(data_dir, provider, env.secrets[secret_name])
-            except Exception:
-                pass  # Non-fatal
+                # Verify it was saved
+                loaded = keys.load_key(data_dir, provider)
+                print(f"  [DEBUG] Key loaded back: {loaded[:10]}..." if loaded else "  [DEBUG] Key NOT saved!")
+            except Exception as e:
+                print(f"  [DEBUG] Failed to save {provider} key: {e}")
 
     # YouTube cookies
     if "youtube" in config and "cookies" in config["youtube"]:
