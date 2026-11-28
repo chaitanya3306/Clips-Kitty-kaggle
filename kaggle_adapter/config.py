@@ -364,10 +364,26 @@ def _apply_env_vars(config: Dict[str, Any], env: KaggleEnvironment) -> None:
     if "paths" in config and "data_dir" in config["paths"]:
         os.environ["CLIPS_STUDIO_DATA_DIR"] = config["paths"]["data_dir"]
 
-    # LLM API keys from secrets
+    # LLM API keys from secrets - set env vars AND save to credential store
+    data_dir = Path(config["paths"]["data_dir"]) if "paths" in config and "data_dir" in config["paths"] else Path("/data")
     for secret_name in ["OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "XAI_API_KEY"]:
         if secret_name in env.secrets:
             os.environ[secret_name] = env.secrets[secret_name]
+            # Also save to credential store for CloudBackend
+            provider = secret_name.replace("_API_KEY", "").lower()
+            if provider == "openai":
+                provider = "openai"
+            elif provider == "anthropic":
+                provider = "anthropic"
+            elif provider == "xai":
+                provider = "xai"
+            else:
+                provider = "openrouter"
+            try:
+                from llm.providers import keys
+                keys.save_key(data_dir, provider, env.secrets[secret_name])
+            except Exception:
+                pass  # Non-fatal
 
     # YouTube cookies
     if "youtube" in config and "cookies" in config["youtube"]:
