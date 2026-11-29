@@ -12,7 +12,7 @@ Llama is not a separate entry: Meta's own API serves Muse Spark, and Llama 4
 is reached through OpenRouter (meta-llama/...), on the same OpenRouter key.
 """
 
-from llm.providers import anthropic, gemini, openai, openrouter
+from llm.providers import anthropic, gemini, groq, openai, openrouter
 from llm.providers.base import ModelInfo, ProviderSpec
 
 
@@ -135,6 +135,7 @@ _ORDER: tuple[ProviderSpec, ...] = (
     openai.SPEC,
     anthropic.SPEC,
     gemini.SPEC,
+    groq.GROQ,
     XAI,
     META,
     DEEPSEEK,
