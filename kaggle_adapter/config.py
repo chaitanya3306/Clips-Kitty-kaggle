@@ -440,7 +440,7 @@ def quick_setup(
     force_cpu: bool = False,
     verbose: bool = True,
     llm_backend: str = "groq",
-    llm_model: str = "llama-3.3-70b-versatile",
+    llm_model: str = "llama3-70b-8192",
 ) -> KaggleConfig:
     """
     Quick setup for Kaggle notebooks.

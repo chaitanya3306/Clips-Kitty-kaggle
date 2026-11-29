@@ -97,7 +97,7 @@ def test_config_creation():
         force_cpu=True,  # Force CPU for testing
         verbose=False,
         llm_backend="groq",
-        llm_model="llama-3.3-70b-versatile"
+        llm_model="llama3-70b-8192"
     )
 
     # Verify config structure
@@ -109,7 +109,7 @@ def test_config_creation():
     assert "llm" in config.settings
 
     # Verify Groq backend format (provider/model)
-    assert config.settings["llm"]["backend"] == "groq/llama-3.3-70b-versatile"
+    assert config.settings["llm"]["backend"] == "groq/llama3-70b-8192"
     assert config.settings["llm"]["data_dir"] == "/data"
 
     # Verify CPU mode forced
@@ -299,7 +299,7 @@ def test_groq_provider_spec():
 
     # Test model filter
     test_models = [
-        {"id": "llama-3.3-70b-versatile", "name": "Llama 3.3 70B"},
+        {"id": "llama3-70b-8192", "name": "Llama 3 70B"},
         {"id": "llama-3.1-8b-instant", "name": "Llama 3.1 8B"},
         {"id": "mixtral-8x7b-32768", "name": "Mixtral 8x7B"},
         {"id": "gemma2-9b-it", "name": "Gemma 2 9B"},
@@ -580,7 +580,7 @@ def test_full_dry_run():
         force_cpu=True,
         verbose=False,
         llm_backend="groq",
-        llm_model="llama-3.3-70b-versatile"
+        llm_model="llama3-70b-8192"
     )
 
     monitor = ProgressMonitor(use_tqdm=False, use_ipython=False)
