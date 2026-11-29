@@ -440,7 +440,7 @@ def quick_setup(
     force_cpu: bool = False,
     verbose: bool = True,
     llm_backend: str = "gemini",
-    llm_model: str = "gemini-1.5-flash",
+    llm_model: str = "gemini-1.5-flash-latest",
 ) -> KaggleConfig:
     """
     Quick setup for Kaggle notebooks.

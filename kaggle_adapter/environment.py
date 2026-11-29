@@ -493,7 +493,7 @@ def _generate_recommendations(env: KaggleEnvironment) -> Dict[str, Any]:
     has_anthropic = bool(env.secrets.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
 
     if has_gemini:
-        config["llm"] = {"backend": "gemini/gemini-1.5-flash", "data_dir": str(env.data_dir)}
+        config["llm"] = {"backend": "gemini/gemini-1.5-flash-latest", "data_dir": str(env.data_dir)}
     elif has_groq:
         # Use stable Groq model that's been available long-term
         config["llm"] = {"backend": "groq/llama-3.1-8b-instant", "data_dir": str(env.data_dir)}
