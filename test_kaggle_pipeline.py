@@ -87,17 +87,17 @@ def test_environment_detection():
 
 
 def test_config_creation():
-    """Test Kaggle config creation with Groq/Gemini defaults."""
+    """Test Kaggle config creation with Groq backend (stable model)."""
     from kaggle_adapter.config import create_kaggle_config, quick_setup
 
-    # Test quick_setup with Groq backend
+    # Test quick_setup with Groq backend (stable model)
     config = quick_setup(
         data_dir="/data",
         use_cloud_llm=True,
         force_cpu=True,  # Force CPU for testing
         verbose=False,
         llm_backend="groq",
-        llm_model="llama3-70b-8192"
+        llm_model="llama-3.1-8b-instant"
     )
 
     # Verify config structure
@@ -109,7 +109,7 @@ def test_config_creation():
     assert "llm" in config.settings
 
     # Verify Groq backend format (provider/model)
-    assert config.settings["llm"]["backend"] == "groq/llama3-70b-8192"
+    assert config.settings["llm"]["backend"] == "groq/llama-3.1-8b-instant"
     assert config.settings["llm"]["data_dir"] == "/data"
 
     # Verify CPU mode forced
@@ -117,7 +117,7 @@ def test_config_creation():
     assert config.settings["tracking"]["device"] == "cpu"
     assert config.settings["video"]["encoder"] == "libx264"
 
-    return True, "Config created with Groq backend, CPU mode"
+    return True, "Config created with Groq backend (stable model), CPU mode"
 
 
 def test_gemini_config():
@@ -299,7 +299,6 @@ def test_groq_provider_spec():
 
     # Test model filter
     test_models = [
-        {"id": "llama3-70b-8192", "name": "Llama 3 70B"},
         {"id": "llama-3.1-8b-instant", "name": "Llama 3.1 8B"},
         {"id": "mixtral-8x7b-32768", "name": "Mixtral 8x7B"},
         {"id": "gemma2-9b-it", "name": "Gemma 2 9B"},
@@ -580,7 +579,7 @@ def test_full_dry_run():
         force_cpu=True,
         verbose=False,
         llm_backend="groq",
-        llm_model="llama3-70b-8192"
+        llm_model="gemini-1.5-flash"
     )
 
     monitor = ProgressMonitor(use_tqdm=False, use_ipython=False)

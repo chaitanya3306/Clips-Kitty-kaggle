@@ -485,16 +485,18 @@ def _generate_recommendations(env: KaggleEnvironment) -> Dict[str, Any]:
 
     # --- LLM backend ---
     # Prefer cloud LLM if API keys available
-    has_groq = bool(env.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY"))
+    # Priority: Gemini (stable free tier) > Groq (stable model) > OpenRouter > OpenAI > Anthropic
     has_gemini = bool(env.secrets.get("GOOGLE_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+    has_groq = bool(env.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY"))
     has_openrouter = bool(env.secrets.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_API_KEY"))
     has_openai = bool(env.secrets.get("OPENAI_API_KEY") or os.environ.get("OPENAI_API_KEY"))
     has_anthropic = bool(env.secrets.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
 
-    if has_groq:
-        config["llm"] = {"backend": "groq/llama3-70b-8192", "data_dir": str(env.data_dir)}
-    elif has_gemini:
+    if has_gemini:
         config["llm"] = {"backend": "gemini/gemini-1.5-flash", "data_dir": str(env.data_dir)}
+    elif has_groq:
+        # Use stable Groq model that's been available long-term
+        config["llm"] = {"backend": "groq/llama-3.1-8b-instant", "data_dir": str(env.data_dir)}
     elif has_openrouter:
         config["llm"] = {"backend": "openrouter", "model": "anthropic/claude-3.5-sonnet"}
     elif has_openai:

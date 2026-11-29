@@ -439,8 +439,8 @@ def quick_setup(
     use_cloud_llm: bool = True,
     force_cpu: bool = False,
     verbose: bool = True,
-    llm_backend: str = "groq",
-    llm_model: str = "llama3-70b-8192",
+    llm_backend: str = "gemini",
+    llm_model: str = "gemini-1.5-flash",
 ) -> KaggleConfig:
     """
     Quick setup for Kaggle notebooks.
