@@ -51,6 +51,11 @@ DEFAULT_KAGGLE_SETTINGS = {
     "clips": {
         "min_duration": 15,
         "max_duration": 60,
+        "detector": "fusion",          # Used by find_clips for candidate generation
+        "max_overlap": 0.3,            # Max temporal overlap between clips
+        "max_text_similarity": 0.8,    # Max text similarity between clips
+        "max_segment_reuse": 2,        # Max times a transcript segment can be reused
+        "sample_fps": 2,               # Frame sampling rate for visual analysis
         "vertical": {
             "enabled": True,
             "crop_mode": "track",
