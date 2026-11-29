@@ -492,7 +492,7 @@ def _generate_recommendations(env: KaggleEnvironment) -> Dict[str, Any]:
     has_anthropic = bool(env.secrets.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
 
     if has_groq:
-        config["llm"] = {"backend": "groq/llama-3.1-70b-versatile", "data_dir": str(env.data_dir)}
+        config["llm"] = {"backend": "groq/llama-3.3-70b-versatile", "data_dir": str(env.data_dir)}
     elif has_gemini:
         config["llm"] = {"backend": "gemini/gemini-1.5-flash", "data_dir": str(env.data_dir)}
     elif has_openrouter:

@@ -439,8 +439,8 @@ def quick_setup(
     use_cloud_llm: bool = True,
     force_cpu: bool = False,
     verbose: bool = True,
-    llm_backend: str = "openrouter",
-    llm_model: str = "anthropic/claude-3.5-sonnet",
+    llm_backend: str = "groq",
+    llm_model: str = "llama-3.3-70b-versatile",
 ) -> KaggleConfig:
     """
     Quick setup for Kaggle notebooks.
